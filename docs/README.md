@@ -8,6 +8,7 @@ restricted information and is not approved for general release.
 
 - [Management demo runbook](operations/management_demo_runbook.md): run and
   troubleshoot the synthetic rehearsal.
+- [ADOW branding and SharePoint rollout](operations/adow_branding_sharepoint.md): palette, fonts, logos, live-site steps.
 - [SharePoint Excel runbook](operations/sharepoint_demo_site.md): restricted
   workbook, refresh, formulas, and access boundaries.
 - [Referral profile setup](operations/referral_profile_setup.md): living

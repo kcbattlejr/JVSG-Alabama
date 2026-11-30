@@ -9,9 +9,12 @@
  * "Overview"). Refresh the queries first. Keep the query tables on a data
  * sheet (for example the old "Dashboard" sheet renamed "Data").
  */
-const NAVY = "#16324F";
-const INK = "#243746";
-const MUTED = "#587080";
+// ADOW brand palette (Navy 2965 C, Teal 2397 C, Warm Gray 1 C 50% tint).
+const NAVY = "#02203F";
+const TEAL = "#3BB3BE";
+const WARM_GRAY = "#F5F4EF";
+const INK = "#02203F";
+const MUTED = "#4F6478";
 const GREEN = "#2E8B57";
 const AMBER = "#D28B16";
 const RED = "#C94C4C";
@@ -41,7 +44,7 @@ function main(workbook: ExcelScript.Workbook) {
   // Banner
   const title = sheet.getRange("A1:Q1");
   title.merge(false);
-  title.setValue("JVSG FY2026 non-case-managed veteran follow-up");
+  title.setValue("Serving Those Who Served: JVSG veteran follow-up");
   title.getFormat().getFill().setColor(NAVY);
   title.getFormat().getFont().setColor("#FFFFFF");
   title.getFormat().getFont().setBold(true);
@@ -52,12 +55,16 @@ function main(workbook: ExcelScript.Workbook) {
 
   const sub = sheet.getRange("A2:Q2");
   sub.merge(false);
-  sub.setValue("Candidates for qualified human review. Not a decision, assignment, or referral.");
+  sub.setValue("Alabama Department of Workforce | Veterans who may need a follow-up call. Candidates for qualified human review; not a decision, assignment, or referral.");
   sub.getFormat().getFill().setColor(NAVY);
   sub.getFormat().getFont().setColor("#FFFFFF");
   sub.getFormat().getFont().setSize(11);
   sub.getFormat().setRowHeight(24);
   sub.getFormat().setIndentLevel(1);
+  const rule = sub.getFormat().getRangeBorder(ExcelScript.BorderIndex.edgeBottom);
+  rule.setStyle(ExcelScript.BorderLineStyle.continuous);
+  rule.setColor(TEAL);
+  rule.setWeight(ExcelScript.BorderWeight.thick);
 
   // Tiles: label row 4, value rows 5-6
   const counts = "Manager[INDIVIDUALS]";
@@ -67,7 +74,7 @@ function main(workbook: ExcelScript.Workbook) {
   const bandTotal = (name: string): string =>
     '=IF(COUNTIFS(' + band + ',"' + name + '")=0,"Suppressed",SUMIFS(' + counts + "," + band + ',"' + name + '"))';
   const tiles: { area: string; label: string; formula: string; fill: string; color: string }[] = [
-    { area: "A", label: "VETERANS IN REPORT (VISIBLE GROUPS)", formula: "=SUM(" + counts + ")", fill: "#F4F7F9", color: NAVY },
+    { area: "A", label: "VETERANS IN REPORT (VISIBLE GROUPS)", formula: "=SUM(" + counts + ")", fill: WARM_GRAY, color: NAVY },
     { area: "E", label: "CURRENT (UNDER 15 DAYS)", formula: bandTotal("Current"), fill: "#DDF2E5", color: GREEN },
     { area: "J", label: "DUE SOON (15-29 DAYS)", formula: bandTotal("Due soon"), fill: "#FFF0CC", color: AMBER },
     { area: "N", label: "OVERDUE (30+ DAYS)", formula: bandTotal("Overdue"), fill: "#FCE1E1", color: RED },
@@ -149,7 +156,7 @@ function main(workbook: ExcelScript.Workbook) {
     text.merge(false);
     text.setValue(r[1]);
     sheet.getRange("A" + n + ":Q" + n).getFormat().setRowHeight(24);
-    sheet.getRange("A" + n + ":Q" + n).getFormat().getFill().setColor(i % 2 === 0 ? "#F4F7F9" : "#FFFFFF");
+    sheet.getRange("A" + n + ":Q" + n).getFormat().getFill().setColor(i % 2 === 0 ? WARM_GRAY : "#FFFFFF");
   });
 
   sheet.setPosition(0);

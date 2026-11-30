@@ -37,10 +37,14 @@ same way as the real one ([rebuild walkthrough](../../docs/operations/sharepoint
    `Profile` are local-folder variants of the SharePoint queries; the other three
    are unchanged. Close & Load each to a table with the same name; untick
    background refresh.
-5. Run `BuildOverview.ts`, then `BuildDetailTabs.ts` from **Automate > New
+5. Run `BuildOverview.ts` (ADOW palette banner), then `BuildDetailTabs.ts` from **Automate > New
    Script**. If the Drilldown or Watchlist count updates but rows stay blank,
    run `RepairDetailFormulas.ts`.
-6. Optional: paste the two Python-in-Excel cells (see the runbook section
+6. Optional ADOW logo: run `python make_logo_script.py` (reads the approved logo from
+   `temp/ADOW Branded Kit/logos/`), paste the resulting git-ignored
+   `temp/AddAdowLogo.local.ts` into Automate > New Script and run it after
+   `BuildOverview.ts` (re-run after every rebuild). Never commit that file.
+7. Optional: paste the two Python-in-Excel cells (see the runbook section
    "Referral profile, classification and TOON").
 
 Expected results for the shipped data (seed 3042, as of 11/26/2026):
