@@ -19,7 +19,9 @@ def main(logo: Path = DEFAULT_LOGO) -> None:
     marker = 'const LOGO_BASE64 = "";'
     if marker not in template:
         raise SystemExit("Template placeholder not found.")
-    OUTPUT.write_text(template.replace(marker, f'const LOGO_BASE64 = "{encoded}";'), encoding="utf-8")
+    OUTPUT.write_text(
+        template.replace(marker, f'const LOGO_BASE64 = "{encoded}";'), encoding="utf-8"
+    )
     print(f"Wrote {OUTPUT} ({OUTPUT.stat().st_size // 1024} KB). Do not commit it.")
 
 
